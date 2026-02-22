@@ -105,13 +105,23 @@ class _ReportScreenState extends State<ReportScreen> {
                   children: [
                     TextFormField(
                       controller: _reporterNameController,
-                      decoration: InputDecoration(labelText: 'ชื่อผู้แจ้งเหตุ', border: OutlineInputBorder()),
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        labelText: 'ชื่อผู้แจ้งเหตุ',
+                        border: UnderlineInputBorder(),
+                      ),
                       validator: (value) => value!.isEmpty ? 'กรุณากรอกชื่อผู้แจ้ง' : null,
                     ),
                     SizedBox(height: 16),
 
                     DropdownButtonFormField<int>(
-                      decoration: InputDecoration(labelText: 'หน่วยเลือกตั้ง', border: OutlineInputBorder()),
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        labelText: 'หน่วยเลือกตั้ง',
+                        border: UnderlineInputBorder(),
+                      ),
                       value: _selectedStationId,
                       items: _stations.map((s) {
                         return DropdownMenuItem<int>(
@@ -124,7 +134,12 @@ class _ReportScreenState extends State<ReportScreen> {
                     SizedBox(height: 16),
 
                     DropdownButtonFormField<int>(
-                      decoration: InputDecoration(labelText: 'ประเภทความผิด', border: OutlineInputBorder()),
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        labelText: 'ประเภทความผิด',
+                        border: UnderlineInputBorder(),
+                      ),
                       value: _selectedTypeId,
                       items: _violationTypes.map((t) {
                         return DropdownMenuItem<int>(
@@ -139,7 +154,12 @@ class _ReportScreenState extends State<ReportScreen> {
                     TextFormField(
                       controller: _descriptionController,
                       maxLines: 3,
-                      decoration: InputDecoration(labelText: 'รายละเอียดเพิ่มเติม', border: OutlineInputBorder()),
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        labelText: 'รายละเอียดเพิ่มเติม',
+                        border: UnderlineInputBorder(),
+                      ),
                       validator: (value) => value!.isEmpty ? 'กรุณากรอกรายละเอียด' : null,
                     ),
                     SizedBox(height: 16),
@@ -171,8 +191,9 @@ class _ReportScreenState extends State<ReportScreen> {
 
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        backgroundColor: Colors.blue,
+                        minimumSize: Size.fromHeight(52),
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        backgroundColor: Colors.indigo.shade800,
                         foregroundColor: Colors.white,
                       ),
                       onPressed: _submitReport,

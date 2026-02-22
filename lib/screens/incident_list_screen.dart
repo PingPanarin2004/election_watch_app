@@ -95,34 +95,31 @@ class _IncidentListScreenState extends State<IncidentListScreen> {
                       );
                     }
 
-                    return Card(
-                      margin: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      child: ListTile(
-                        leading: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: thumbnail,
+                    return Column(
+                      children: [
+                        ListTile(
+                          leading: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: thumbnail,
+                          ),
+                          title: Text(
+                            item['type_name'] ?? 'ไม่ระบุประเภท',
+                            style: TextStyle(fontWeight: FontWeight.w600, color: Colors.black87),
+                          ),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(height: 4),
+                              Text('📍 ${item['station_name'] ?? 'ไม่ระบุหน่วย'}', style: TextStyle(color: Colors.grey[600])),
+                              Text('ผู้แจ้ง: ${item['reporter_name']}', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                            ],
+                          ),
+                          trailing: Icon(Icons.chevron_right, color: Colors.grey),
+                          isThreeLine: true,
+                          onLongPress: () => _confirmDelete(item['report_id']),
                         ),
-                        // [4.3] แสดงชื่อประเภทความผิด (ไม่ใช่ ID)
-                        title: Text(
-                          item['type_name'] ?? 'ไม่ระบุประเภท', 
-                          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red[700])
-                        ),
-                        // [4.2] แสดงชื่อหน่วยเลือกตั้ง (ไม่ใช่ ID)
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(height: 4),
-                            Text('📍 ${item['station_name'] ?? 'ไม่ระบุหน่วย'}'),
-                            Text('ผู้แจ้ง: ${item['reporter_name']}', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                          ],
-                        ),
-                        // [4.5] ปุ่มไอคอน สั่งลบข้อมูลแจ้งเหตุ
-                        trailing: IconButton(
-                          icon: Icon(Icons.delete, color: Colors.red),
-                          onPressed: () => _confirmDelete(item['report_id']),
-                        ),
-                        isThreeLine: true,
-                      ),
+                        Divider(height: 1, indent: 70),
+                      ],
                     );
                   },
                 ),

@@ -35,26 +35,35 @@ class _EditStationScreenState extends State<EditStationScreen> {
               itemCount: _stations.length,
               itemBuilder: (context, index) {
                 final station = _stations[index];
-                return Card(
-                  margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: Colors.blue.shade100,
-                      child: Icon(Icons.how_to_vote, color: Colors.blue),
-                    ),
-                    title: Text(station['station_name'], style: TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: Text('เขต: ${station['zone']} | จ.${station['province']}'),
-                    trailing: Icon(Icons.edit, color: Colors.blue),
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => EditStationFormScreen(stationData: station),
+                return Column(
+                  children: [
+                    ListTile(
+                      leading: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade100,
+                          borderRadius: BorderRadius.circular(4),
                         ),
-                      );
-                      _loadStations(); 
-                    },
-                  ),
+                        child: Center(
+                          child: Icon(Icons.how_to_vote, color: Colors.blueGrey.shade700),
+                        ),
+                      ),
+                      title: Text(station['station_name'], style: TextStyle(fontWeight: FontWeight.w600, color: Colors.black87)),
+                      subtitle: Text('เขต: ${station['zone']} | จ.${station['province']}', style: TextStyle(color: Colors.grey[600])),
+                      trailing: Icon(Icons.edit, color: Colors.blueGrey.shade800),
+                      onTap: () async {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => EditStationFormScreen(stationData: station),
+                          ),
+                        );
+                        _loadStations();
+                      },
+                    ),
+                    Divider(height: 1, indent: 70),
+                  ],
                 );
               },
             ),
@@ -184,8 +193,10 @@ class _EditStationFormScreenState extends State<EditStationFormScreen> {
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: 'ชื่อสถานที่ (ต้องขึ้นต้นด้วย รร., วัด, ฯลฯ)', 
-                  border: OutlineInputBorder()
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  labelText: 'ชื่อสถานที่ (ต้องขึ้นต้นด้วย รร., วัด, ฯลฯ)',
+                  border: UnderlineInputBorder(),
                 ),
                 validator: (value) => value!.isEmpty ? 'กรุณากรอกชื่อสถานที่' : null,
               ),
@@ -193,23 +204,34 @@ class _EditStationFormScreenState extends State<EditStationFormScreen> {
 
               TextFormField(
                 controller: _zoneController,
-                decoration: InputDecoration(labelText: 'เขตเลือกตั้ง', border: OutlineInputBorder()),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  labelText: 'เขตเลือกตั้ง',
+                  border: UnderlineInputBorder(),
+                ),
                 validator: (value) => value!.isEmpty ? 'กรุณากรอกเขตเลือกตั้ง' : null,
               ),
               SizedBox(height: 16),
 
               TextFormField(
                 controller: _provinceController,
-                decoration: InputDecoration(labelText: 'จังหวัด', border: OutlineInputBorder()),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  labelText: 'จังหวัด',
+                  border: UnderlineInputBorder(),
+                ),
                 validator: (value) => value!.isEmpty ? 'กรุณากรอกจังหวัด' : null,
               ),
               SizedBox(height: 24),
 
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(vertical: 16), 
-                  backgroundColor: Colors.green, 
-                  foregroundColor: Colors.white
+                  minimumSize: Size.fromHeight(52),
+                  padding: EdgeInsets.symmetric(vertical: 14),
+                  backgroundColor: Colors.indigo.shade800,
+                  foregroundColor: Colors.white,
                 ),
                 onPressed: _saveData,
                 child: Text('บันทึกการแก้ไข', style: TextStyle(fontSize: 18)),
